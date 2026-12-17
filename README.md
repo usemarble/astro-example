@@ -24,7 +24,6 @@ A production-ready Astro template for integrating [MarbleCMS](https://marblecms.
    Create a `.env` file in the root directory:
 
    ```env
-   MARBLE_API_URL=https://api.marblecms.com/v1
    MARBLE_API_KEY=your_api_key_here
    ```
 
@@ -90,7 +89,7 @@ The `queries.ts` file contains functions that make requests to the MarbleCMS API
 - `fetchPosts(queryParams)` - Fetches paginated posts
 - `fetchCategories(queryParams)` - Fetches categories
 
-These functions use environment variables (`MARBLE_API_URL` and `MARBLE_API_KEY`) to authenticate requests via the `Authorization` header.
+These functions use the `MARBLE_API_KEY` environment variable to authenticate requests via the `Authorization` header.
 
 ### Type Safety (`src/lib/schemas.ts`)
 
@@ -110,10 +109,9 @@ Zod schemas define the shape of your data, providing:
 
 | Variable         | Description            | Where to Find                                                      |
 | ---------------- | ---------------------- | ------------------------------------------------------------------ |
-| `MARBLE_API_URL` | MarbleCMS API endpoint | Default: `https://api.marblecms.com/v1`                            |
 | `MARBLE_API_KEY` | Your workspace API key | [Marble Dashboard](https://app.marblecms.com) → Workspace Settings |
 
-**Important**: Never expose `MARBLE_API_KEY` in client-side code. These variables are only accessible in server-side code during the build process.
+**Important**: Never expose `MARBLE_API_KEY` in client-side code. It is only accessible in server-side code during the build process.
 
 ## Development
 
@@ -157,7 +155,7 @@ After deploying, add your environment variables in the Vercel dashboard:
 
 1. Go to your project settings
 2. Navigate to Environment Variables
-3. Add `MARBLE_API_URL` and `MARBLE_API_KEY`
+3. Add `MARBLE_API_KEY`
 
 ### Other Platforms
 
